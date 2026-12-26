@@ -2,7 +2,7 @@
 
 > **DeepSeek Harness (`dsh`) 原生 Cordis + React 版三态决策卡插件（推进 / 挂起 / 修改 + 零 Token 挂起池）**
 >
-> Companion `dsh` plugin for [Alimumu/next-steps-ui](https://github.com/Alimumu/next-steps-ui) — zero third-party runtime dependencies, zero build step required.
+> Companion `dsh` plugin for the AGY (Antigravity) version: [Alimumu/next-steps-ui](https://github.com/Alimumu/next-steps-ui) — zero third-party runtime dependencies, zero build step required.
 
 ---
 
@@ -15,11 +15,18 @@
    - `✎ 修改`：原地展开输入框，改完回车即发；
    - `挂起池`：卡片内一键切换查看所有挂起项，支持 `▶ 唤醒` 或 `✕ 移除`。
 3. **零配置自动触发**：通过 `ctx.systemPrompt.section()` 自动挂载 3 行收尾指令，无需手改 `~/.dsh/AGENTS.md`。
-4. **可与 Antigravity / Obsidian 共享同一挂起池**：支持 `dataDir` 与 `markdownMirror` 配置，让 `AGY` 与 `dsh` 双端读写同一份 `parked.json` 与 Obsidian `parked-steps.md`。
+4. **每轮兜底入口（0.1.4）**：模型未调用工具的已完成回合，在 `conversation.chat.turnTail` 渲染紧凑的「✨ 生成建议」行，点击即请求模型补一张卡片，保证每轮对话都有下一步建议入口。
+5. **可与 Antigravity / Obsidian 共享同一挂起池**：支持 `dataDir` 与 `markdownMirror` 配置，让 `AGY` 与 `dsh` 双端读写同一份 `parked.json` 与 Obsidian `parked-steps.md`。
 
 ---
 
 ## 本地安装到 `dsh` Desktop Profile
+
+0. 克隆本仓库：
+
+```bash
+git clone https://github.com/Alimumu/dsh-plugin-next-steps-ui.git
+```
 
 1. 在 `~/.dsh/profiles/desktop/package.json` 中加入依赖与 bundle：
 

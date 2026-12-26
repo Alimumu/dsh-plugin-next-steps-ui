@@ -173,11 +173,16 @@ test('Client registers turn-level Definition + persistent turnTail card + toolvi
   assert.equal(loc.value.steps.length, 1);
   assert.equal(loc.value.initialParkedCount, 2);
 
-  // 2. Verify conversation.chat.turnTail renders card on matching turns and null on empty turns
+  // 2. Verify conversation.chat.turnTail renders card on matching turns and a fallback row on turns without data
   const tailReg = registrations.get('conversation.chat.turnTail');
   assert.ok(tailReg);
   assert.equal(tailReg.opts.id, 'dsh-plugin-next-steps-ui');
-  assert.equal(tailReg.comp({ turn: { data: new Map() } }), null);
+  const fallbackTail = tailReg.comp({
+    sessionId: 'sess_1',
+    turn: { data: new Map() },
+    ...tailReg.opts.inject('sess_1'),
+  });
+  assert.ok(fallbackTail, 'turnTail renders fallback suggestion row when Turn has no next-steps-ui data');
   const renderedTail = tailReg.comp({
     sessionId: 'sess_1',
     turn: { data: new Map([['next-steps-ui', loc.value]]) },
