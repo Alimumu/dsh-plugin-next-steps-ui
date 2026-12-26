@@ -44,7 +44,7 @@
 - id: next-steps-ui
   name: dsh-plugin-next-steps-ui
   config:
-    markdownMirror: ~/Vaults/AI-SecondBrain/01-Dev-Memory/parked-steps.md
+    markdownMirror: /path/to/your/vault/parked-steps.md
 ```
 
 3. 在 `~/.dsh/profiles/desktop` 目录执行 `pnpm install` 并重启 / 热重载 DeepSeek Harness。
