@@ -58,4 +58,4 @@ git clone https://github.com/Alimumu/dsh-plugin-next-steps-ui.git
 
 ## License
 
-[MIT + No Capture License (MITNC-1.1)](./LICENSE) (`LicenseRef-MITNC-1.1`)
+[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE) (`LicenseRef-MITNC-1.0`)
