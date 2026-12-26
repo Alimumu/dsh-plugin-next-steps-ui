@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-next-steps-ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Interactive three-state Next Steps decision cards (Advance / Park / Edit) + zero-token parked pool for DeepSeek Harness (dsh).",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
